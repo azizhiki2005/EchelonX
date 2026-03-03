@@ -1,0 +1,95 @@
+﻿<Window x:Class="EchelonX.SelfSolveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EchelonX"
+        mc:Ignorable="d"
+        Title="SelfSolveWindow" Height="600" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="100"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="100"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel x:Name="RowElementaryOperationsStackPanel" Grid.Row="0" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Label Content="Select A Row Operation:" FontSize="14" FontWeight="Bold" ></Label>
+            <ComboBox x:Name="RowElementaryOperationsComboBox" Width="150" Height="30" SelectionChanged="RowElementaryOperationComboBox_SelectionChanged"></ComboBox>
+        </StackPanel>
+        
+        <StackPanel x:Name="RowReplacementStackPanle" Grid.Row="0" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+
+            <Label FontSize="22"  FontWeight="Bold" Margin="0,0,0,10" Content="{Binding OperationText}"/>
+            <Canvas Width="80" Height="30" Margin="20,0">
+                <Line X1="0" Y1="15" X2="60" Y2="15" Stroke="Black" StrokeThickness="2"/>
+                <Polygon Points="60,5 80,15 60,25" Fill="Black"/>
+            </Canvas>
+            <Label FontSize="22"  FontWeight="Bold" Margin="0,0,0,10"  Content="{Binding NewRowText}"/>
+
+        </StackPanel>
+
+        <StackPanel x:Name="RowSwitchStackPanel" Grid.Row="0" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+
+            <Label FontSize="22" FontWeight="Bold" Content="{Binding RowSwitchFirstText}" VerticalAlignment="Center"/>
+            <Canvas Width="80" Height="30" Margin="15,0" VerticalAlignment="Center">
+                <Line X1="10" Y1="15" X2="70" Y2="15" Stroke="Black" StrokeThickness="2"/>
+
+                <Polygon Points="10,15 18,11 18,19" Fill="Black"/>
+
+                <Polygon Points="70,15 62,11 62,19" Fill="Black"/>
+            </Canvas>
+            <Label FontSize="22" FontWeight="Bold" Content="{Binding RowSwitchSecondText}" VerticalAlignment="Center"/>
+            
+        </StackPanel>
+
+        <StackPanel  x:Name="RowScalingStackPanle" Grid.Row="0" Grid.Column="1"  Orientation="Horizontal"  HorizontalAlignment="Center"  VerticalAlignment="Center" Visibility="Collapsed">
+
+            <Label FontSize="22"  FontWeight="Bold" Margin="0,0,0,10" Content="{Binding RowScalingFirstText}"/>
+            <Canvas Width="80" Height="30" Margin="20,0">
+                <Line X1="0" Y1="15" X2="60" Y2="15" Stroke="Black" StrokeThickness="2"/>
+                <Polygon Points="60,5 80,15 60,25" Fill="Black"/>
+            </Canvas>
+            <Label FontSize="22"  FontWeight="Bold" Margin="0,0,0,10"  Content="{Binding RowScalingSecondText}"/>
+            
+        </StackPanel>
+        
+        <Grid Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel x:Name="FactorsInputAndResetBtnStackPanel" Orientation="Horizontal" Margin="10" Visibility="Collapsed">
+                <TextBlock x:Name="factor1TextBlock" Text="Factor1:" Grid.Column="0" VerticalAlignment="Center" Margin="5" FontWeight="Bold"></TextBlock>
+                <TextBox  x:Name="factor1TextBox" Grid.Column="1" Width="80" Height="25" Margin="5"></TextBox>
+                <TextBlock x:Name="factor2TextBlock" Text="Factor2:" Grid.Column="2" VerticalAlignment="Center" Margin="5" Visibility="Collapsed" FontWeight="Bold"></TextBlock>
+                <TextBox x:Name="factor2TextBox" Grid.Column="3"  Width="80" Height="25" Margin="5" Visibility="Collapsed"></TextBox>
+                <ToggleButton x:Name="SetFactors" Content="SetFactor" Margin="10" Width="100" Height="30" Background="Violet" Checked="SetFactorsChecked" Unchecked="SetFactorsUnChecked"></ToggleButton>
+                <Button x:Name="Reset" Content="Reset" Margin="10" Width="100" Height="30" Background="DarkOrange" Click="ResetBtn"></Button>
+            </StackPanel>
+
+        </Grid>
+
+        <Border Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" BorderBrush="Black" BorderThickness="1" Padding="10">
+
+            <StackPanel>
+                <Button Height="50" Width="230" VerticalAlignment="Center" Content="Apply Row Operation" FontSize="20" FontWeight="Bold" Background="LightGreen" Margin="10" Click="SelfSolveBtn"></Button>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Grid x:Name="SelfSolveGrid" Background="Transparent" ShowGridLines="False" Margin="5"/>
+                </ScrollViewer>
+            </StackPanel>
+
+        </Border>
+    </Grid>
+</Window>
